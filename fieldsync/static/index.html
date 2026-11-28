@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ede8dc">
+  <title>FieldSync · Campus work orders</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#checklists">Skip to checklists</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="wordmark" href="/"><span class="logo" aria-hidden="true">↔</span>FieldSync</a>
+      <span id="offline-status" class="capability" role="status">Preparing offline access…</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Campus facilities</p>
+        <h1 id="title">Maintenance<br class="wide"> checklist.</h1>
+      </div>
+      <p>Edit while you’re offline. Bring both devices together when you’re ready.</p>
+    </section>
+    <section class="sync-bar" aria-labelledby="sync-heading">
+      <div>
+        <h2 id="sync-heading">Device sync</h2>
+        <p id="sync-status" role="status">Loading saved checklists…</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="secondary" id="stage" disabled>Stage an offline conflict</button>
+        <button type="button" class="primary" id="sync" disabled>Sync devices <span aria-hidden="true">↔</span></button>
+      </div>
+    </section>
+    <p id="message" role="status" hidden></p>
+    <section id="receipt" class="receipt" aria-labelledby="receipt-heading" hidden>
+      <h2 id="receipt-heading">Last sync</h2>
+      <p id="receipt-summary"></p>
+      <details id="conflicts" hidden>
+        <summary id="conflict-summary">See conflict decisions</summary>
+        <ul id="conflict-list"></ul>
+      </details>
+    </section>
+    <div id="checklists" class="boards" aria-label="Device checklists"></div>
+    <details class="transfer-help">
+      <summary>Use two physical devices</summary>
+      <p>Export a snapshot after saving your task edits. Open FieldSync in the other browser and import the file into either device view. Repeat in the opposite direction to exchange updates. Checklist files can contain work-order details, so share them only with your team.</p>
+    </details>
+    <noscript><p>Enable JavaScript to edit and sync the checklists on this device.</p></noscript>
+  </main>
+  <template id="device-template">
+    <section class="device">
+      <header class="device-head">
+        <div class="device-name"><span class="device-icon" aria-hidden="true"></span><h2></h2></div>
+        <span class="device-state"></span>
+      </header>
+      <div class="task-head"><h3>Work orders</h3><button class="create-task secondary" type="button">+ New task</button></div>
+      <ul class="task-list"></ul>
+      <form class="editor">
+        <h3 class="editor-title">Edit work order</h3>
+        <div class="editor-fields"></div>
+        <div class="editor-actions">
+          <button class="save primary" type="submit">Save to device</button>
+          <span class="draft-state"></span>
+        </div>
+      </form>
+      <footer class="device-footer">
+        <button class="export secondary" type="button">Export snapshot <span aria-hidden="true">↓</span></button>
+        <button class="import secondary" type="button">Import snapshot <span aria-hidden="true">↑</span></button>
+        <input class="snapshot" type="file" accept=".json,application/json" hidden>
+      </footer>
+    </section>
+  </template>
+</body>
+</html>
