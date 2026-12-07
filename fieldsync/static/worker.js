@@ -1,4 +1,4 @@
-const CACHE = "fieldsync-shell-v1";
+const CACHE = "fieldsync-shell-v2";
 const SHELL = ["/", "/styles.css", "/core.mjs", "/app.mjs"];
 
 self.addEventListener("install", event => {

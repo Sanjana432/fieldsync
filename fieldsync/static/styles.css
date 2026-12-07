@@ -102,3 +102,21 @@ summary { font-weight: 700; color: var(--ink); padding-block: 3px; }
   .wide { display: initial; }
   .editor-fields { grid-template-columns: 1fr; }
 }
+
+:root { --surface:#f5eff0; --paper:#fffcfc; --rule:#dacbd1; --marine:#22494b; --teal:#276969; --mint:#e2efea; --plum:#74435e; --lilac:#f3e7ee; }
+main { padding-top:clamp(24px,4vw,41px); }
+.intro { gap:14px 26px; }
+.intro > p { max-width:31ch; }
+h1 { line-height:.96; font-size:clamp(2.17rem,5.7vw,5.6rem); }
+.sync-bar { border-radius:12px; }
+.boards { gap:15px; }
+.device { border-radius:13px; box-shadow:0 8px 22px #5d3f4a12; }
+.device-head { padding:13px; }
+.device-state { border-radius:8px; padding:4px 7px; }
+.task { min-height:45px; }
+.editor { background:#faf5f7; }
+@media(prefers-reduced-motion:no-preference) {
+  .task,.primary,.secondary,.device-state { transition:background-color 140ms ease,box-shadow 140ms ease; }
+  .receipt:not([hidden]) { animation:sync-result 200ms ease-out; }
+  @keyframes sync-result { from { opacity:0; transform:translateY(3px); } }
+}
