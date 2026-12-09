@@ -35,3 +35,5 @@ node --test
 ```
 
 The tests cover order independence, idempotent delivery, ties, separate-field edits, invalid snapshots, version advancement, and bounded imports. A follow-up study could replay facilities edits and compare field-level merge with work-order-level overwrite on how many independent changes each approach retains.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
